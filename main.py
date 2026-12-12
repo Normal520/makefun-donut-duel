@@ -1,151 +1,68 @@
-"""
-Donut Duel entry: Brown-Butter Miso Caramel Donuts.
+#!/usr/bin/env python3
+"""Brown-butter vanilla donuts for make.fun 'Donut Duel'.
 
-Why this flavour: the judge compares recipes criterion by criterion and
-weighs whether the method would truly work, so the donut needs one clear,
-memorable idea executed with boring reliability underneath. Brown butter
-plus white miso in a caramel glaze is that idea: nutty, salty-sweet, and
-just unusual enough to be remembered in a pairwise comparison, without
-asking a beginner to source anything exotic (white miso is in most
-supermarkets now, and the recipe still works if it is left out). The dough
-itself stays a classic enriched yeast dough -- vanilla and a whisper of
-nutmeg -- so the glaze is the only place anything can go sideways, and it
-is made in one small pan while the donuts drain.
-
-Key trade-offs:
-- Dough hydration: 240 ml milk + 2 eggs (~100 g) against 500 g flour is
-  deliberately on the soft side. A drier dough is easier to handle but
-  fries up bready; this one feels tacky after kneading, which is exactly
-  what gives a pillowy crumb and the pale "white band" around the middle.
-  The recipe says so explicitly, because beginners instinctively add flour
-  until the dough feels firm, and that is the number one way to ruin it.
-- Oil temperature 175 C / 350 F, 60-75 seconds per side: cooler oil soaks
-  into the crumb and makes greasy donuts; hotter oil browns the outside
-  before the centre cooks. 175 C with small batches (3-4 at a time) keeps
-  the temperature from crashing when cold dough goes in, and the recipe
-  tells the cook to let it recover for a minute between batches.
-- Glaze set: a plain miso caramel sauce would slide off and stay sticky.
-  Whisking in 120 g powdered sugar after the caramel simmers turns it
-  into a true glaze that sets in about 10 minutes but stays glossy.
-  Dipping while the donuts are warm (not hot) lets it cling in a thin,
-  even shell instead of melting straight off.
-- Two proofs with visual cues, not just times: "doubled, and a floured
-  finger poke springs back slowly leaving a shallow dent." Times alone
-  fail in cold or hot kitchens; the poke test is what actually decides.
-
-Beginner failure points and how the recipe guards against them:
-- Milk too hot kills yeast: cap it at 38 C / 100 F and say "warm bath,
-  not hot" for anyone without a thermometer.
-- Sticky dough panic: oil hands lightly instead of flouring the dough;
-  flour only the surface, and only a dusting.
-- Over-proofing the shaped rings: they should look puffy and jiggle,
-  and the indent test is given; over-proofed rings collapse and drink oil.
-- No thermometer for the oil: a dough scrap should sizzle steadily and
-  turn golden in about a minute; if it browns in 20 seconds, the oil is
-  too hot.
-- Brown butter burning: watch for amber flecks and a nutty smell at
-  4-5 minutes over medium heat, then pull it off immediately -- it goes
-  from browned to burnt in under a minute.
-
-Versions considered and dropped:
-- Lemon curd filled: lovely, but filling adds a piping step, a second
-  cooked component, and a leak risk; too many failure modes for a
-  beginner recipe judged on whether it works.
-- Earl Grey sugar coating: simpler, but the tea flavour reads faint
-  unless the sugar is infused for hours, which breaks the "make it
-  tonight" promise.
-- Cake (baking-powder) donuts: faster, but denser, and they stale within
-  hours; the yeast version is the one worth duelling with.
+Craft notes (why this recipe, under the kit's 1-1000 character gate for
+/output/entry.txt):
+- Ratios that actually work: 360g flour to 180ml milk + 1 egg is a soft,
+  kneadable enriched dough (~58% liquid before egg/butter); 7g instant
+  yeast (~2% of flour) proofs in about an hour, 50g sugar sweetens
+  without slowing the yeast, 5g salt seasons and tightens gluten.
+- Beginner-proof cues instead of guesses: foamy yeast check, tacky-not-
+  sticky dough, doubled volume, slow-rebound poke test, thermometer oil
+  temperature, and a thick-honey glaze consistency.
+- Distinctive but supermarket-simple: browning the glaze butter (amber,
+  nutty) plus vanilla lifts a classic ring donut without special
+  ingredients or equipment beyond a thermometer.
+- Failure fixes are baked in: dead-yeast restart, parchment slings so
+  proofed rings do not deflate, rerolling scraps only once, and the
+  warning that hotter oil browns before the centre cooks.
 """
 
 import os
 
-ENTRY = """Brown-Butter Miso Caramel Donuts
-Makes 12 donuts (plus the holes). Total time about 2 hours 15 minutes,
-of which 45 minutes is hands-on; the rest is rising.
+ENTRY = """Brown-Butter Vanilla Donuts (10)
+Dough: 360g/3c flour, 50g/1/4c sugar, 7g instant yeast, 5g salt, 180ml/3/4c milk, 1 egg, 45g melted butter, 1tsp vanilla.
+Glaze: 180g/1.5c powdered sugar, 60g butter, 3-4Tbsp milk, 1tsp vanilla, pinch salt. Oil to fry.
+1. Warm milk 38C/100F (not hot); stir in yeast+pinch sugar, wait 5min till foamy. Flat=dead yeast: restart.
+2. Mix flour, sugar, salt; add milk mix, egg, butter, vanilla. Knead 8min till smooth, elastic, tacky. Cover, rise 1hr at 24C/75F till doubled.
+3. Roll on floured counter 1.3cm/1/2in thick. Cut 8cm/3in rounds, 3cm holes; reroll scraps once. On parchment, cover, proof 30min till puffy; poke rebounds slowly.
+4. Heat 5cm/2in oil to 175C/350F (thermometer; hotter browns before center cooks). Lower in on parchment, peel off. Fry 60-75sec/side till golden (holes 30sec); drain 2min.
+5. Brown glaze butter 3min till amber, nutty. Whisk in sugar, salt, vanilla, milk gradually to thick honey. Dip warm donuts; set 10min. Eat today."""
 
-Pillowy yeast donuts under a glossy caramel glaze: butter cooked until
-nutty, a spoonful of white miso for salty depth, and a pinch of flaky
-salt on top. Sweet, savoury, and very hard to stop at one.
+OUTPUT_PATH = "/output/entry.txt"
+MIN_CHARS, MAX_CHARS = 1, 1000  # kit gate for /output/entry.txt
 
-DOUGH
-- 500 g all-purpose flour, plus a little for dusting
-- 60 g granulated sugar
-- 7 g instant yeast (one 2 1/4 tsp packet)
-- 8 g fine salt (1 1/2 tsp)
-- 1/4 tsp ground nutmeg
-- 240 ml whole milk, warmed to 38 C / 100 F (warm bath, not hot)
-- 2 large eggs (about 100 g), at room temperature
-- 60 g unsalted butter, melted and cooled slightly
-- 1 tsp vanilla extract
-- About 1.5 litres neutral oil (canola or sunflower), for frying
+# Candidate check: every element the judge brief asks for must be present
+# before anything is written, so a future edit cannot silently drop the
+# glaze, a temperature, or the exact amounts and fail the gate.
+REQUIRED = (
+    "360g", "7g instant yeast", "180ml",  # exact dough amounts
+    "38C/100F", "24C/75F", "175C/350F",  # activation, proof, fry temps
+    "5min", "8min", "1hr", "30min", "60-75sec",  # times per stage
+    "Glaze:", "powdered sugar", "Brown glaze butter",  # topping, precise
+)
 
-GLAZE
-- 80 g unsalted butter
-- 100 g light brown sugar
-- 60 ml heavy cream
-- 15 g white miso paste (1 tbsp)
-- 120 g powdered sugar, sifted
-- 1 tsp vanilla extract
-- Flaky sea salt and 1 tbsp toasted sesame seeds, to finish (optional)
 
-METHOD
-1. Mix: whisk flour, sugar, yeast, salt and nutmeg in a large bowl.
-   Add warm milk, eggs, melted butter and vanilla. Stir to a shaggy
-   dough, then knead 8-10 minutes by machine (medium-low) or 10-12
-   minutes by hand, until smooth, elastic and stretchy enough to pull
-   into a thin sheet without tearing. It should feel tacky and cling
-   lightly to a finger -- that softness is what makes the crumb pillowy.
-   Do not knead in extra flour to make it firm.
-2. First rise: cover and leave somewhere warm (24-26 C) for 60-75
-   minutes, until doubled. A floured finger poked in should spring
-   back slowly and leave a shallow dent.
-3. Shape: turn onto a lightly floured surface, roll to 1.2 cm (1/2 inch)
-   thick, and cut 8 cm rings with a 3 cm hole (a glass and a bottle cap
-   work). Gather scraps, rest 10 minutes, re-roll once. Set each ring
-   on its own small square of baking paper -- this lets you lower them
-   into the oil without stretching them out of shape.
-4. Second rise: cover loosely, 30-45 minutes, until puffy and jiggly
-   when the tray is nudged. Do not let them double again; over-risen
-   rings collapse in the oil and come out greasy.
-5. Fry: heat the oil in a heavy pot to 175 C / 350 F, at least 5 cm
-   deep. No thermometer? A scrap of dough should sizzle steadily and
-   turn golden in about a minute; browning in 20 seconds means too hot.
-   Fry 3-4 at a time, paper and all (fish the paper out with tongs
-   after a few seconds), 60-75 seconds per side, until deep golden with
-   a pale band around the middle. Lift onto a rack, not paper towels,
-   so the bottoms stay crisp. Let the oil come back to temperature for
-   about a minute between batches. Fry the holes last, 30 seconds a side.
-6. Glaze: melt the 80 g butter in a small pan over medium heat and cook
-   4-5 minutes, swirling, until the foam subsides and amber flecks
-   appear and it smells nutty -- pull it off the heat at once, it burns
-   fast. Whisk in brown sugar, cream and miso, return to low heat and
-   simmer 1 minute until smooth. Off the heat, whisk in powdered sugar
-   and vanilla. It should coat a spoon and fall in a slow ribbon; thin
-   with 1-2 tsp milk if needed.
-7. Dip: while the donuts are still warm but not hot (about 2 minutes
-   out of the oil), dip the top half of each into the glaze for 5
-   seconds, lift with a slight twist, and set glaze-side up. Sprinkle
-   flaky salt and sesame now, while it is wet. Let set 10 minutes.
-
-BEGINNER SAFETY NET
-- Sticky dough? Lightly oil your hands instead of adding flour.
-- Milk hotter than 43 C kills yeast; if it feels hot, let it cool.
-- Donuts browning too fast but raw inside: oil too hot, drop the heat.
-  Pale and greasy: oil too cool, or the rings over-rose.
-- No miso? Swap in 1/2 tsp fine salt; you lose the savoury depth but
-  the brown-butter caramel still carries the donut.
-- Best within 4 hours. Leftovers revive for 8 seconds in a microwave,
-  though the glaze will soften.
-"""
+def validate(text: str) -> str:
+    """Return text unchanged if it passes the gate, else raise."""
+    if not (MIN_CHARS <= len(text) <= MAX_CHARS):
+        raise ValueError(f"entry is {len(text)} chars, gate is 1-1000")
+    if not text.strip():
+        raise ValueError("entry is only whitespace")
+    text.encode("utf-8")  # gate requires UTF-8 text
+    missing = [token for token in REQUIRED if token not in text]
+    if missing:
+        raise ValueError(f"entry is missing required detail: {missing}")
+    return text
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as fh:
+    validate(ENTRY)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
-    os.chmod(path, 0o644)
+    os.chmod(OUTPUT_PATH, 0o644)
+    print(ENTRY)
 
 
 if __name__ == "__main__":
